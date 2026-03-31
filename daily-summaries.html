@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Douglas Daily Summaries</title>
+  <meta name="description" content="Daily weather summaries from Port Douglas Mirage weather station. Monthly temperature, wind, rain and solar records.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portdouglasweather.com.au/daily-summaries.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Port Douglas Weather">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Daily Summaries — Port Douglas Weather">
+  <meta property="og:description" content="Monthly table of daily weather summaries from Port Douglas, Far North Queensland.">
+  <meta property="og:url" content="https://portdouglasweather.com.au/daily-summaries.html">
+  <meta property="og:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta name="geo.region" content="AU-QLD">
+  <meta name="geo.placename" content="Port Douglas">
+  <meta name="geo.position" content="-16.51985;145.462054">
+  <meta name="ICBM" content="-16.51985, 145.462054">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/port-douglas-weather-logo.png" alt="Port Douglas Weather" class="header-logo-img">
+      </a>
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+      <nav class="header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html" class="active">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>&rsaquo;</span> Daily Summaries
+    </div>
+  </nav>
+
+  <div class="page-title-bar">
+    <div class="page-title-inner">
+      <h1 class="page-title" id="pageTitle">Port Douglas Daily Summaries</h1>
+      <div class="month-nav" id="monthNav">
+        <button class="month-arrow" id="monthPrev" onclick="prevMonth()" aria-label="Previous month">&lsaquo;</button>
+        <button class="month-display" id="monthDisplay" onclick="toggleMonthGrid()">March 2025</button>
+        <button class="month-arrow" id="monthNext" onclick="nextMonth()" aria-label="Next month">&rsaquo;</button>
+        <button class="btn-latest" id="monthLatest" onclick="goLatest()">Latest</button>
+        <div class="month-grid-dropdown" id="monthGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="card">
+      <div class="table-wrapper" id="summaryTableWrapper">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="station-info">
+        <div class="station-name">Port Douglas Mirage, Qld, Australia</div>
+        <div>Location: <a href="https://maps.google.com/?q=-16.51985,145.462054" target="_blank" rel="noopener">16.52&deg; S, 145.46&deg; E</a></div>
+        <div>Commenced 24 March 2025</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="footer-info">
+        <div>Data from Port Douglas Mirage weather station</div>
+        <div>&copy; 2025 Port Douglas Weather</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portdouglasweather.com.au/" },
+      { "@type": "ListItem", "position": 2, "name": "Daily Summaries" }
+    ]
+  }
+  </script>
+
+  <script src="js/utils.js?v=4"></script>
+  <script src="js/api.js"></script>
+  <script src="js/daily-summaries.js?v=5"></script>
+</body>
+</html>

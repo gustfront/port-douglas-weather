@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Douglas Weather — Live Conditions, Forecast &amp; Radar</title>
+  <meta name="description" content="Port Douglas weather: live conditions, 7-day forecast, hourly forecast, radar and observations from the Mirage weather station, Far North Queensland.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portdouglasweather.com.au/">
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Port Douglas Weather">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Port Douglas Weather — Live Conditions, Forecast &amp; Radar">
+  <meta property="og:description" content="Port Douglas weather: live conditions, 7-day forecast, hourly forecast, radar and observations from the Mirage weather station, Far North Queensland.">
+  <meta property="og:url" content="https://portdouglasweather.com.au/">
+  <meta property="og:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <!-- Geo -->
+  <meta name="geo.region" content="AU-QLD">
+  <meta name="geo.placename" content="Port Douglas">
+  <meta name="geo.position" content="-16.51985;145.462054">
+  <meta name="ICBM" content="-16.51985, 145.462054">
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="stylesheet" href="css/styles.css?v=18">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/port-douglas-weather-logo.png" alt="Port Douglas Weather" class="header-logo-img">
+      </a>
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+      <nav class="header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html" class="active">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Breadcrumb -->
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>&rsaquo;</span> Current Conditions
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+    <h1 class="sr-only">Port Douglas Weather — Live Conditions, Forecast &amp; Radar</h1>
+
+    <!-- 1. Current conditions + Radar side by side -->
+    <div class="home-top">
+      <div class="now-panel" id="nowPanel">
+        <div class="loading"><div class="spinner"></div><p>Loading current conditions...</p></div>
+      </div>
+      <div class="card">
+        <h2 class="card-header">Radar</h2>
+        <div class="card-body placeholder-card">
+          <p>Radar &mdash; Coming Soon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Warnings (hidden when no warnings active) -->
+    <div class="card warnings-card" id="warningsCard" style="display:none;">
+      <div class="card-body warnings-body" id="warningsBody"></div>
+    </div>
+
+    <!-- 3. Today's forecast + hourly strip -->
+    <div class="card">
+      <div class="hourly-strip-header" id="homeHourlyHeader">
+        <h2 class="card-header" id="homeHourlyTitle">Today's Forecast</h2>
+        <div class="hourly-summary" id="homeHourlySummary"></div>
+      </div>
+      <div class="forecast-text" id="homeForecastText"></div>
+      <div class="hourly-strip-wrapper">
+        <button class="hourly-scroll-btn hourly-scroll-left" onclick="scrollHomeHourly(-1)" aria-label="Scroll left">&lsaquo;</button>
+        <div class="hourly-strip" id="homeHourlyStrip">
+          <div class="loading"><div class="spinner"></div><p>Loading forecast...</p></div>
+        </div>
+        <button class="hourly-scroll-btn hourly-scroll-right" onclick="scrollHomeHourly(1)" aria-label="Scroll right">&rsaquo;</button>
+      </div>
+    </div>
+
+    <!-- 5. 7-day forecast cards -->
+    <div class="card">
+      <h2 class="card-header">7-Day Forecast</h2>
+      <div class="card-body" style="position:relative">
+        <button class="daily-scroll-btn daily-scroll-left" onclick="scrollHomeDailyCards(-1)" aria-label="Scroll left">&lsaquo;</button>
+        <div class="forecast-cards" id="homeDailyCards"></div>
+        <button class="daily-scroll-btn daily-scroll-right" onclick="scrollHomeDailyCards(1)" aria-label="Scroll right">&rsaquo;</button>
+      </div>
+      <div class="card-footer-link">
+        <a href="forecast.html" class="view-link">Full forecast &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 6. Recently (5-day summary) -->
+    <div class="card">
+      <h2 class="card-header">Recent Days</h2>
+      <div class="card-body" id="todaySummary">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+      <div class="card-footer-link">
+        <a href="graphs.html" class="view-link">View detailed graphs &rarr;</a>
+      </div>
+    </div>
+
+    <!-- 7. Station info -->
+    <div class="card">
+      <div class="station-info">
+        <div class="station-name">Port Douglas Mirage, Qld, Australia</div>
+        <div>Location: <a href="https://maps.google.com/?q=-16.51985,145.462054" target="_blank">16.52&deg; S, 145.46&deg; E</a></div>
+        <div>Commenced 24 March 2025</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="footer-info">
+        <div>Data from Port Douglas Mirage weather station</div>
+        <div>&copy; 2025 Port Douglas Weather</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Port Douglas Weather",
+    "url": "https://portdouglasweather.com.au",
+    "description": "Port Douglas weather: live conditions, 7-day forecast, hourly forecast, radar and observations from a professional weather station in Far North Queensland, Australia.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://portdouglasweather.com.au/?q={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Port Douglas Weather — Live Conditions, Forecast & Radar",
+    "description": "Port Douglas weather dashboard with live conditions, 7-day forecast, hourly forecast detail, rain radar and observations.",
+    "url": "https://portdouglasweather.com.au/",
+    "isPartOf": { "@type": "WebSite", "name": "Port Douglas Weather", "url": "https://portdouglasweather.com.au" },
+    "about": {
+      "@type": "Place",
+      "name": "Port Douglas",
+      "geo": { "@type": "GeoCoordinates", "latitude": -16.51985, "longitude": 145.462054 },
+      "address": { "@type": "PostalAddress", "addressLocality": "Port Douglas", "addressRegion": "QLD", "addressCountry": "AU" }
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portdouglasweather.com.au/" }
+    ]
+  }
+  </script>
+
+  <script src="js/suncalc.js"></script>
+  <script src="js/utils.js?v=4"></script>
+  <script src="js/api.js"></script>
+  <script src="js/forecast-api.js?v=3"></script>
+  <script src="js/forecast-text.js?v=1"></script>
+  <script src="js/home.js?v=28"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback — Port Douglas Weather</title>
+  <meta name="description" content="Send feedback about the Port Douglas Weather station and website.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portdouglasweather.com.au/feedback.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Port Douglas Weather">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Feedback — Port Douglas Weather">
+  <meta property="og:description" content="Send feedback about the Port Douglas Weather station and website.">
+  <meta property="og:url" content="https://portdouglasweather.com.au/feedback.html">
+  <meta property="og:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta name="geo.region" content="AU-QLD">
+  <meta name="geo.placename" content="Port Douglas">
+  <meta name="geo.position" content="-16.51985;145.462054">
+  <meta name="ICBM" content="-16.51985, 145.462054">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/port-douglas-weather-logo.png" alt="Port Douglas Weather" class="header-logo-img">
+      </a>
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+      <nav class="header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html" class="active">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>&rsaquo;</span> Feedback
+    </div>
+  </nav>
+
+  <div class="page-title-bar">
+    <div class="page-title-inner">
+      <h1 class="page-title">Feedback</h1>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="card">
+      <div class="card-body" style="max-width: 720px;">
+        <p style="margin-bottom: 1.5rem; color: var(--text-light);">
+          We'd love to hear from you. Use the form below to send us a suggestion, comment or any other feedback about the Port Douglas Weather station or this website.
+        </p>
+
+        <form class="feedback-form" action="https://formsubmit.co/mark@gustfront.com.au" method="POST">
+          <!-- Formsubmit config -->
+          <input type="hidden" name="_subject" value="Port Douglas Weather Feedback">
+          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_next" value="https://portdouglasweather.com.au/feedback.html?sent=1">
+          <input type="text" name="_honey" style="display:none">
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Your full name">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="purpose">Feedback Purpose</label>
+            <select id="purpose" name="purpose" required>
+              <option value="" disabled selected>Select a category</option>
+              <option value="Suggestion">Suggestion</option>
+              <option value="Comment">Comment</option>
+              <option value="Complaint">Complaint</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="message" required placeholder="Tell us what you think..." rows="5" oninput="updateWordCount()"></textarea>
+            <div class="word-counter" id="wordCounter">0 / 50 words</div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">Send Feedback</button>
+        </form>
+
+        <div class="feedback-success" id="successMsg" style="display:none;">
+          <div style="font-size: 2rem; margin-bottom: 0.5rem;">&#10003;</div>
+          <h3 style="color: var(--navy); margin-bottom: 0.5rem;">Thank you!</h3>
+          <p style="color: var(--text-light);">Your feedback has been sent. We appreciate you taking the time to get in touch.</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="footer-info">
+        <div>Data from Port Douglas Mirage weather station</div>
+        <div>&copy; 2025 Port Douglas Weather</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Feedback",
+    "url": "https://portdouglasweather.com.au/feedback.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portdouglasweather.com.au/" },
+      { "@type": "ListItem", "position": 2, "name": "Feedback" }
+    ]
+  }
+  </script>
+
+  <script>
+    function toggleNav() {
+      document.getElementById('mainNav').classList.toggle('open');
+    }
+
+    function updateWordCount() {
+      const textarea = document.getElementById('feedback');
+      const counter = document.getElementById('wordCounter');
+      const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0);
+      const count = words.length;
+
+      counter.textContent = count + ' / 50 words';
+
+      if (count > 50) {
+        counter.classList.add('over-limit');
+        // Trim to 50 words
+        textarea.value = words.slice(0, 50).join(' ');
+        counter.textContent = '50 / 50 words';
+        counter.classList.remove('over-limit');
+      } else {
+        counter.classList.remove('over-limit');
+      }
+    }
+
+    // Show success message if redirected back after submission
+    if (window.location.search.includes('sent=1')) {
+      document.querySelector('.feedback-form').style.display = 'none';
+      document.querySelector('.card-body p').style.display = 'none';
+      document.getElementById('successMsg').style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Douglas Weather Graphs</title>
+  <meta name="description" content="Port Douglas weather graphs with live observations and forecast overlay. Temperature, dew point, wind, rain and pressure charts from the Mirage station.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portdouglasweather.com.au/graphs.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Port Douglas Weather">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Weather Graphs — Port Douglas Weather">
+  <meta property="og:description" content="Port Douglas weather graphs with live observations and forecast overlay. Temperature, dew point, wind, rain and pressure charts.">
+  <meta property="og:url" content="https://portdouglasweather.com.au/graphs.html">
+  <meta property="og:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta name="geo.region" content="AU-QLD">
+  <meta name="geo.placename" content="Port Douglas">
+  <meta name="geo.position" content="-16.51985;145.462054">
+  <meta name="ICBM" content="-16.51985, 145.462054">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3"></script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/port-douglas-weather-logo.png" alt="Port Douglas Weather" class="header-logo-img">
+      </a>
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+      <nav class="header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html" class="active">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>&rsaquo;</span> Graphs
+    </div>
+  </nav>
+
+  <div class="page-title-bar">
+    <div class="page-title-inner">
+      <h1 class="page-title" id="pageTitle">Graphs</h1>
+      <div class="date-nav" id="dateNav">
+        <button class="month-arrow" id="dayPrev" onclick="prevDay()" aria-label="Previous day">&lsaquo;</button>
+        <button class="month-display" id="dayDisplay" onclick="toggleDayGrid()"></button>
+        <button class="month-arrow" id="dayNext" onclick="nextDay()" aria-label="Next day">&rsaquo;</button>
+        <button class="btn-latest" onclick="goLatest()">Latest</button>
+        <div class="month-grid-dropdown" id="dayGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="card">
+      <div class="card-body">
+        <div class="chart-container">
+          <canvas id="tempChart" height="300" role="img" aria-label="Temperature and solar irradiance chart"></canvas>
+        </div>
+        <div class="chart-footer">
+          <button class="chart-csv-btn" onclick="downloadTempCSV()" title="Download CSV">CSV</button>
+          <div class="chart-range-buttons" id="tempRangeButtons">
+            <button data-hours="3">3hr</button>
+            <button data-hours="6">6hr</button>
+            <button data-hours="12">12hr</button>
+            <button data-hours="24" class="active">24hr</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="chart-container">
+          <canvas id="rainChart" height="300" role="img" aria-label="Rainfall chart"></canvas>
+        </div>
+        <div class="chart-footer">
+          <button class="chart-csv-btn" onclick="downloadRainCSV()" title="Download CSV">CSV</button>
+          <div class="chart-range-buttons" id="rainRangeButtons">
+            <button data-hours="3">3hr</button>
+            <button data-hours="6">6hr</button>
+            <button data-hours="12">12hr</button>
+            <button data-hours="24" class="active">24hr</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="chart-container">
+          <canvas id="windChart" height="300" role="img" aria-label="Wind speed and direction chart"></canvas>
+        </div>
+        <div class="chart-footer">
+          <button class="chart-csv-btn" onclick="downloadWindCSV()" title="Download CSV">CSV</button>
+          <div class="chart-range-buttons" id="windRangeButtons">
+            <button data-hours="3">3hr</button>
+            <button data-hours="6">6hr</button>
+            <button data-hours="12">12hr</button>
+            <button data-hours="24" class="active">24hr</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-header">5-Minute Observations</h2>
+      <div class="table-wrapper" id="obsTableWrapper">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="station-info">
+        <div class="station-name">Port Douglas Mirage, Qld, Australia</div>
+        <div>Location: <a href="https://maps.google.com/?q=-16.51985,145.462054" target="_blank">16.52&deg; S, 145.46&deg; E</a></div>
+        <div>Commenced 24 March 2025</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="footer-info">
+        <div>Data from Port Douglas Mirage weather station</div>
+        <div>&copy; 2025 Port Douglas Weather</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portdouglasweather.com.au/" },
+      { "@type": "ListItem", "position": 2, "name": "Graphs" }
+    ]
+  }
+  </script>
+
+  <script src="js/utils.js?v=4"></script>
+  <script src="js/api.js"></script>
+  <script src="js/observations.js?v=13"></script>
+</body>
+</html>

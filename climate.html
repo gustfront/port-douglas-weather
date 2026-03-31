@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Port Douglas Climate</title>
+  <meta name="description" content="Climate averages, daily records and monthly records from Port Douglas Mirage weather station, Far North Queensland, Australia.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portdouglasweather.com.au/climate.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Port Douglas Weather">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Climate — Port Douglas Weather">
+  <meta property="og:description" content="Climate averages and records from Port Douglas Mirage weather station.">
+  <meta property="og:url" content="https://portdouglasweather.com.au/climate.html">
+  <meta property="og:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://portdouglasweather.com.au/images/og-image.jpg">
+  <meta name="geo.region" content="AU-QLD">
+  <meta name="geo.placename" content="Port Douglas">
+  <meta name="geo.position" content="-16.51985;145.462054">
+  <meta name="ICBM" content="-16.51985, 145.462054">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#1e3a5f">
+  <link rel="stylesheet" href="css/styles.css?v=14">
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="header-logo">
+        <img src="images/port-douglas-weather-logo.png" alt="Port Douglas Weather" class="header-logo-img">
+      </a>
+      <button class="hamburger" onclick="toggleNav()" aria-label="Menu">&#9776;</button>
+      <nav class="header-nav" id="mainNav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html" class="active">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="breadcrumb-bar" aria-label="Breadcrumb">
+    <div class="breadcrumb">
+      <a href="index.html">Home</a> <span>&rsaquo;</span> Climate
+    </div>
+  </nav>
+
+  <div class="page-title-bar">
+    <div class="page-title-inner">
+      <h1 class="page-title">Port Douglas Climate</h1>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <div class="card">
+      <div class="card-header">Long Term Averages</div>
+      <div class="card-body">
+        <div class="table-wrapper" id="averagesTable">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Daily Records</div>
+      <div class="card-body">
+        <div class="table-wrapper" id="dailyRecordsTable">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">Monthly Records</div>
+      <div class="card-body">
+        <div class="table-wrapper" id="monthlyRecordsTable">
+          <div class="loading"><div class="spinner"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="station-info">
+        <div class="station-name">Port Douglas Mirage, Qld, Australia</div>
+        <div>Location: <a href="https://maps.google.com/?q=-16.51985,145.462054" target="_blank" rel="noopener">16.52&deg; S, 145.46&deg; E</a></div>
+        <div>Commenced 24 March 2025</div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="forecast.html">Forecast</a>
+        <a href="graphs.html">Graphs</a>
+        <a href="daily-summaries.html">Daily Summaries</a>
+        <a href="climate.html">Climate</a>
+        <a href="about.html">About</a>
+        <a href="feedback.html">Feedback</a>
+      </nav>
+      <div class="footer-info">
+        <div>Data from Port Douglas Mirage weather station</div>
+        <div>&copy; 2025 Port Douglas Weather</div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://portdouglasweather.com.au/" },
+      { "@type": "ListItem", "position": 2, "name": "Climate" }
+    ]
+  }
+  </script>
+
+  <script src="js/utils.js?v=4"></script>
+  <script src="js/api.js"></script>
+  <script src="js/climate.js?v=2"></script>
+</body>
+</html>

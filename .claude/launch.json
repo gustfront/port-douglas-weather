@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "port-douglas-weather",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "-b", "127.0.0.1", "-d", "/Users/mark/Documents/port-douglas-weather"],
+      "port": 8080,
+      "autoPort": true
+    }
+  ]
+}
